@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>栖迟笔记 · 个人博客</title>
+  <meta name="description" content="记录日常思考、阅读碎片与慢下来的时刻。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="栖迟笔记 · 个人博客" />
+  <meta property="og:description" content="记录日常思考、阅读碎片与慢下来的时刻。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="栖迟笔记 RSS" href="./rss.xml" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              DEFAULT: '#FAF8F5',
+              card: '#FFFFFF',
+              muted: '#F2EEE8',
+              border: '#E6E0D8',
+              ink: '#1F1D1A',
+              sub: '#6B645C'
+            },
+            night: {
+              DEFAULT: '#161513',
+              card: '#201E1B',
+              muted: '#292622',
+              border: '#35312C',
+              ink: '#EFECE6',
+              sub: '#A39B91'
+            },
+            sage: {
+              DEFAULT: '#3F5A4A',
+              light: '#EBF0EC',
+              dark: '#2F4438',
+              bright: '#7BA08A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Songti SC"', '"STSong"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: #FAF8F5;
+      color: #1F1D1A;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html.dark body {
+      background-color: #161513;
+      color: #EFECE6;
+    }
+    .article-prose h2 {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .article-prose h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .article-prose p {
+      margin-bottom: 1.15rem;
+      line-height: 1.85;
+      font-size: 1.02rem;
+    }
+    .article-prose blockquote {
+      border-left: 3px solid #3F5A4A;
+      padding: 0.5rem 1rem;
+      margin: 1.25rem 0;
+      background-color: rgba(63, 90, 74, 0.06);
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-style: italic;
+    }
+    html.dark .article-prose blockquote {
+      border-left-color: #7BA08A;
+      background-color: rgba(123, 160, 138, 0.08);
+    }
+    .article-prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.3rem;
+      background-color: #EFECE6;
+    }
+    html.dark .article-prose code {
+      background-color: #2E2A25;
+    }
+    .article-prose pre {
+      background-color: #1F1D1A;
+      color: #EFECE6;
+      padding: 1rem 1.2rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .article-prose pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .article-prose ul {
+      list-style-type: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1.15rem;
+    }
+    .article-prose li {
+      margin-bottom: 0.45rem;
+      line-height: 1.75;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out both;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sage/20 selection:text-sage dark:selection:bg-sage-bright/25 dark:selection:text-sage-bright">
+
+  <!-- 阅读进度条（仅在文章详情视图显示） -->
+  <div id="readProgressBar" class="fixed top-0 left-0 h-0.5 bg-sage dark:bg-sage-bright z-50 transition-all duration-100 w-0 opacity-0 pointer-events-none"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/85 dark:bg-night/85 border-b border-paper-border dark:border-night-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="brandBtn" class="flex items-center gap-2.5 group shrink-0 text-left">
+        <span class="w-8 h-8 rounded-full overflow-hidden border border-paper-border dark:border-night-border shrink-0">
+          <img id="navAvatar" src="./assets/avatar.jpg" alt="博客头像" class="w-full h-full object-cover" />
+        </span>
+        <span id="navBlogTitle" class="font-serif font-bold text-lg tracking-tight text-paper-ink dark:text-night-ink group-hover:text-sage dark:group-hover:text-sage-bright transition-colors">栖迟笔记</span>
+      </button>
+
+      <nav class="hidden sm:flex items-center gap-1" aria-label="主导航">
+        <button data-nav="home" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium transition-colors">文章</button>
+        <button data-nav="archive" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium transition-colors">归档</button>
+        <button data-nav="about" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium transition-colors">关于</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggleBtn" title="切换深浅色模式" class="p-2 rounded-full text-paper-sub dark:text-night-sub hover:bg-paper-muted dark:hover:bg-night-muted transition-colors" aria-label="切换深浅色模式">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="newPostBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage hover:bg-sage-dark text-white text-sm font-medium transition-colors shadow-sm">
+          <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+          <span>写文章</span>
+        </button>
+        <button id="mobileMenuBtn" class="sm:hidden p-2 rounded-full text-paper-sub dark:text-night-sub hover:bg-paper-muted dark:hover:bg-night-muted transition-colors" aria-label="打开菜单">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端折叠菜单 -->
+    <div id="mobileMenu" class="hidden sm:hidden border-t border-paper-border dark:border-night-border bg-paper dark:bg-night px-4 py-2 flex items-center gap-2">
+      <button data-nav="home" class="nav-link flex-1 py-2 rounded-lg text-sm font-medium text-center transition-colors">文章</button>
+      <button data-nav="archive" class="nav-link flex-1 py-2 rounded-lg text-sm font-medium text-center transition-colors">归档</button>
+      <button data-nav="about" class="nav-link flex-1 py-2 rounded-lg text-sm font-medium text-center transition-colors">关于</button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 视图 1：首页文章列表 -->
+    <section id="viewHome" class="animate-fade-up">
+      <!-- 简洁头部简介 -->
+      <div class="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-widest text-sage dark:text-sage-bright font-semibold mb-2">个人专栏与记录</p>
+          <h1 id="heroSubtitle" class="font-serif text-2xl sm:text-4xl font-bold leading-snug text-paper-ink dark:text-night-ink">
+            记录日常思考、阅读碎片与慢下来的时刻。
+          </h1>
+        </div>
+        <div class="relative w-full sm:w-64 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-paper-sub dark:text-night-sub pointer-events-none"></i>
+          <input id="searchInput" type="search" placeholder="搜索标题、标签或正文..." class="w-full pl-9 pr-3 py-2 rounded-full text-sm bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30 dark:focus:ring-sage-bright/30 placeholder:text-paper-sub/70 dark:placeholder:text-night-sub/70" />
+        </div>
+      </div>
+
+      <!-- 分类筛选栏 -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+
+      <!-- 置顶/精选文章 -->
+      <div id="featuredContainer" class="mb-10"></div>
+
+      <!-- 文章网格 -->
+      <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+
+      <!-- 空状态 -->
+      <div id="emptyState" class="hidden text-center py-20 px-4 rounded-2xl border border-dashed border-paper-border dark:border-night-border bg-paper-card/50 dark:bg-night-card/50">
+        <i data-lucide="book-open" class="w-10 h-10 mx-auto text-paper-sub/60 dark:text-night-sub/60 mb-3"></i>
+        <p class="text-base font-medium mb-1">暂时没有匹配的文章</p>
+        <p class="text-sm text-paper-sub dark:text-night-sub mb-4">试试切换分类、清空搜索词，或者写下一篇新记录。</p>
+        <button id="clearFiltersBtn" class="px-4 py-1.5 rounded-full text-sm border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">重置筛选</button>
+      </div>
+    </section>
+
+    <!-- 视图 2：文章阅读器 -->
+    <section id="viewArticle" class="hidden animate-fade-up max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-6">
+        <button id="backFromArticleBtn" class="inline-flex items-center gap-1.5 text-sm text-paper-sub dark:text-night-sub hover:text-paper-ink dark:hover:text-night-ink transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>返回文章列表</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="editCurrentPostBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>编辑</span>
+          </button>
+          <button id="deleteCurrentPostBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>删除</span>
+          </button>
+        </div>
+      </div>
+
+      <article id="articleContent" class="bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border overflow-hidden shadow-sm">
+        <div id="articleCoverWrap" class="w-full aspect-[16/9] overflow-hidden bg-paper-muted dark:bg-night-muted">
+          <img id="articleCover" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-10">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-paper-sub dark:text-night-sub mb-4">
+            <span id="articleCategory" class="px-2.5 py-0.5 rounded-full bg-sage-light dark:bg-sage/25 text-sage dark:text-sage-bright font-medium"></span>
+            <span id="articleDate"></span>
+            <span>·</span>
+            <span id="articleReadTime"></span>
+          </div>
+          <h1 id="articleTitle" class="font-serif text-2xl sm:text-4xl font-bold leading-tight mb-4 text-paper-ink dark:text-night-ink"></h1>
+          <div id="articleTags" class="flex flex-wrap gap-1.5 mb-8"></div>
+          <div id="articleBody" class="article-prose text-paper-ink/90 dark:text-night-ink/90"></div>
+
+          <!-- 互动栏 -->
+          <div class="mt-10 pt-6 border-t border-paper-border dark:border-night-border flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button id="articleLikeBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+                <span id="articleLikeCount">0</span>
+              </button>
+              <button id="articleBookmarkBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+                <i data-lucide="bookmark" class="w-4 h-4"></i>
+                <span id="articleBookmarkLabel">收藏</span>
+              </button>
+            </div>
+            <button id="copyLinkBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs text-paper-sub dark:text-night-sub hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>复制文章内容</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 评论区 -->
+      <div class="mt-8 bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-serif text-lg font-bold">留言区 <span id="commentCount" class="text-sm font-sans font-normal text-paper-sub dark:text-night-sub"></span></h3>
+          <span id="commentModeBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-paper-muted dark:bg-night-muted text-paper-sub dark:text-night-sub">本地演示留言</span>
+        </div>
+        <div id="giscusContainer" class="hidden"></div>
+        <div id="localCommentWrap">
+        <form id="commentForm" class="space-y-3 mb-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="commentAuthor" type="text" placeholder="你的昵称（可选）" class="px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+            <input id="commentText" type="text" required placeholder="写下你的想法或补充..." class="sm:col-span-2 px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-1.5 rounded-full bg-sage hover:bg-sage-dark text-white text-sm font-medium transition-colors">发布留言</button>
+          </div>
+        </form>
+        <div id="commentsList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：写文章 / 编辑器 -->
+    <section id="viewEditor" class="hidden animate-fade-up max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-6">
+        <h2 id="editorHeading" class="font-serif text-2xl font-bold">写一篇新文章</h2>
+        <button id="cancelEditorBtn" class="text-sm text-paper-sub dark:text-night-sub hover:text-paper-ink dark:hover:text-night-ink transition-colors">取消</button>
+      </div>
+
+      <form id="editorForm" class="bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border p-6 sm:p-8 space-y-5 shadow-sm">
+        <div>
+          <label for="edTitle" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1.5">标题</label>
+          <input id="edTitle" type="text" required placeholder="给这篇文字起一个安静而准确的名字" class="w-full px-4 py-2.5 rounded-xl bg-paper dark:bg-night border border-paper-border dark:border-night-border text-base font-serif focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edCategory" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1.5">分类</label>
+            <select id="edCategory" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30">
+              <option value="生活随笔">生活随笔</option>
+              <option value="阅读笔记">阅读笔记</option>
+              <option value="城市观察">城市观察</option>
+              <option value="技术思考">技术思考</option>
+            </select>
+          </div>
+          <div>
+            <label for="edTags" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1.5">标签（用逗号分隔）</label>
+            <input id="edTags" type="text" placeholder="例如：日常, 晨间, 思考" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edExcerpt" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1.5">摘要（可选，留空自动截取开头）</label>
+          <input id="edExcerpt" type="text" placeholder="一两句话概括这篇文章" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-2">封面图片</span>
+          <div id="coverPicker" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label for="edBody" class="text-xs font-medium text-paper-sub dark:text-night-sub">正文（支持基础 Markdown 语法）</label>
+            <div class="flex items-center gap-1">
+              <button type="button" data-md="h2" class="md-btn px-2 py-1 text-xs rounded-md hover:bg-paper-muted dark:hover:bg-night-muted">H2</button>
+              <button type="button" data-md="bold" class="md-btn px-2 py-1 text-xs rounded-md font-bold hover:bg-paper-muted dark:hover:bg-night-muted">B</button>
+              <button type="button" data-md="quote" class="md-btn px-2 py-1 text-xs rounded-md hover:bg-paper-muted dark:hover:bg-night-muted">引用</button>
+              <button type="button" data-md="list" class="md-btn px-2 py-1 text-xs rounded-md hover:bg-paper-muted dark:hover:bg-night-muted">列表</button>
+              <button type="button" data-md="code" class="md-btn px-2 py-1 text-xs rounded-md font-mono hover:bg-paper-muted dark:hover:bg-night-muted">代码</button>
+              <button type="button" id="togglePreviewBtn" class="ml-1 px-2.5 py-1 text-xs rounded-md border border-paper-border dark:border-night-border text-sage dark:text-sage-bright font-medium hover:bg-sage-light dark:hover:bg-sage/20">预览</button>
+            </div>
+          </div>
+          <textarea id="edBody" rows="12" required placeholder="从这里开始写下你的文字..." class="w-full px-4 py-3 rounded-xl text-sm leading-relaxed bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30 resize-y font-sans"></textarea>
+          <div id="edPreview" class="hidden article-prose w-full min-h-[16rem] px-5 py-4 rounded-xl bg-paper dark:bg-night border border-paper-border dark:border-night-border"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <label class="inline-flex items-center gap-2 text-sm text-paper-sub dark:text-night-sub cursor-pointer select-none">
+            <input id="edFeatured" type="checkbox" class="rounded accent-sage w-4 h-4" />
+            <span>设为首页精选</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button type="button" id="cancelEditorBtn2" class="px-4 py-2 rounded-full text-sm border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">取消</button>
+            <button type="submit" class="px-5 py-2 rounded-full bg-sage hover:bg-sage-dark text-white text-sm font-medium transition-colors shadow-sm">发布文章</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 视图 4：归档时间线 -->
+    <section id="viewArchive" class="hidden animate-fade-up max-w-3xl mx-auto">
+      <div class="mb-8">
+        <p class="text-xs uppercase tracking-widest text-sage dark:text-sage-bright font-semibold mb-2">时间线</p>
+        <h2 class="font-serif text-3xl font-bold">文章归档</h2>
+        <p id="archiveSummary" class="text-sm text-paper-sub dark:text-night-sub mt-2"></p>
+      </div>
+      <div id="archiveTimeline" class="space-y-8"></div>
+    </section>
+
+    <!-- 视图 5：关于我与博客设置 -->
+    <section id="viewAbout" class="hidden animate-fade-up max-w-3xl mx-auto">
+      <div class="bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border p-6 sm:p-10 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
+          <div class="w-20 h-20 rounded-2xl overflow-hidden border border-paper-border dark:border-night-border shrink-0">
+            <img src="./assets/avatar.jpg" alt="作者头像" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 id="aboutName" class="font-serif text-2xl sm:text-3xl font-bold mb-1"></h2>
+            <p id="aboutTagline" class="text-sm text-sage dark:text-sage-bright font-medium mb-2"></p>
+            <p id="aboutBio" class="text-sm leading-relaxed text-paper-sub dark:text-night-sub"></p>
+          </div>
+          <button id="openProfileModalBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+            <span>编辑资料</span>
+          </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+          <div class="p-4 rounded-2xl bg-paper dark:bg-night border border-paper-border dark:border-night-border text-center">
+            <div id="statPosts" class="text-2xl font-serif font-bold text-sage dark:text-sage-bright">0</div>
+            <div class="text-xs text-paper-sub dark:text-night-sub mt-1">篇文章</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-paper dark:bg-night border border-paper-border dark:border-night-border text-center">
+            <div id="statWords" class="text-2xl font-serif font-bold text-sage dark:text-sage-bright">0</div>
+            <div class="text-xs text-paper-sub dark:text-night-sub mt-1">累计字数</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-paper dark:bg-night border border-paper-border dark:border-night-border text-center">
+            <div id="statBookmarks" class="text-2xl font-serif font-bold text-sage dark:text-sage-bright">0</div>
+            <div class="text-xs text-paper-sub dark:text-night-sub mt-1">已收藏</div>
+          </div>
+        </div>
+
+        <!-- 发布与数据备份 -->
+        <div class="pt-6 border-t border-paper-border dark:border-night-border space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-sm font-semibold">发布上线与数据同步</h3>
+              <span id="dataSourceBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage-light dark:bg-sage/25 text-sage dark:text-sage-bright font-medium">本地数据模式</span>
+            </div>
+            <p class="text-xs text-paper-sub dark:text-night-sub mb-4 leading-relaxed">写完新文章后点击<strong>导出 posts.json</strong>，替换部署仓库里的同名文件，所有访客刷新即可看到更新；改完个人资料可导出 <strong>site-config.json</strong>。</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="exportPostsBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-sage hover:bg-sage-dark text-white transition-colors">
+                <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
+                <span>导出 posts.json</span>
+              </button>
+              <button id="exportConfigBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>导出 site-config.json</span>
+              </button>
+              <button id="exportJsonBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>完整备份</span>
+              </button>
+              <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>导入备份</span>
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="resetToRemoteBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-paper-sub dark:text-night-sub hover:text-paper-ink dark:hover:text-night-ink hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>清空本地草稿</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-paper dark:bg-night border border-paper-border dark:border-night-border">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold">公开留言（Giscus）</span>
+              <span id="giscusStatusLabel" class="text-[11px] text-paper-sub dark:text-night-sub">未启用（可在 site-config.json 开启）</span>
+            </div>
+            <p class="text-[11px] text-paper-sub dark:text-night-sub leading-relaxed">在部署包中的 <code class="px-1 py-0.5 rounded bg-paper-muted dark:bg-night-muted">site-config.json</code> 填入你的 GitHub 仓库与 <code class="px-1 py-0.5 rounded bg-paper-muted dark:bg-night-muted">repoId / categoryId</code>，即可将文章底部的本地演示留言切换为全网同步的公开评论。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-paper-border dark:border-night-border mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-paper-sub dark:text-night-sub">
+      <p>© <span id="footerYear"></span> <span id="footerBlogName">栖迟笔记</span> · 慢慢写，慢慢走。</p>
+      <div class="flex items-center gap-3"><a href="./rss.xml" target="_blank" rel="noopener" class="hover:text-sage dark:hover:text-sage-bright transition-colors">RSS 订阅</a><span>·</span><span>支持深色模式与 Markdown</span></div>
+    </div>
+  </footer>
+
+  <!-- 编辑个人资料弹窗 -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+    <div class="bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border w-full max-w-md p-6 shadow-xl animate-fade-up">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-xl font-bold">编辑博客资料</h3>
+        <button id="closeProfileModalBtn" class="p-1.5 rounded-full hover:bg-paper-muted dark:hover:bg-night-muted transition-colors" aria-label="关闭">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="profileForm" class="space-y-4">
+        <div>
+          <label for="profBlogName" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1">博客名称</label>
+          <input id="profBlogName" type="text" required class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+        <div>
+          <label for="profSubtitle" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1">首页标语</label>
+          <input id="profSubtitle" type="text" required class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+        <div>
+          <label for="profAuthor" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1">作者署名</label>
+          <input id="profAuthor" type="text" required class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+        <div>
+          <label for="profTagline" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1">一句话标签</label>
+          <input id="profTagline" type="text" class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30" />
+        </div>
+        <div>
+          <label for="profBio" class="block text-xs font-medium text-paper-sub dark:text-night-sub mb-1">个人简介</label>
+          <textarea id="profBio" rows="3" class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper dark:bg-night border border-paper-border dark:border-night-border focus:outline-none focus:ring-2 focus:ring-sage/30 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelProfileModalBtn" class="px-4 py-2 rounded-full text-sm border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-sage hover:bg-sage-dark text-white text-sm font-medium transition-colors">保存更改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+    <div class="bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border w-full max-w-sm p-6 shadow-xl animate-fade-up">
+      <h3 class="font-serif text-lg font-bold mb-2">确定要删除这篇文章吗？</h3>
+      <p class="text-sm text-paper-sub dark:text-night-sub mb-6">删除后无法从本地恢复，如有需要请先导出备份。</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelDeleteBtn" class="px-4 py-2 rounded-full text-sm border border-paper-border dark:border-night-border hover:bg-paper-muted dark:hover:bg-night-muted transition-colors">取消</button>
+        <button id="confirmDeleteBtn" class="px-4 py-2 rounded-full text-sm bg-red-600 hover:bg-red-700 text-white font-medium transition-colors">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-paper-ink dark:bg-night-ink text-paper dark:text-night text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+
+  <script>
+    const STORAGE_KEY = 'qichi_personal_blog_v1';
+
+    const PRESET_COVERS = [
+      { id: 'desk', label: '晨光书桌', url: './assets/desk.jpg' },
+      { id: 'street', label: '午后街角', url: './assets/street.jpg' },
+      { id: 'shelf', label: '木质书架', url: './assets/shelf.jpg' },
+      { id: 'none', label: '无封面图', url: '' }
+    ];
+
+    const DEFAULT_PROFILE = {
+      blogName: '栖迟笔记',
+      subtitle: '记录日常思考、阅读碎片与慢下来的时刻。',
+      author: '博主',
+      tagline: '写作 · 阅读 · 观察日常',
+      bio: '这里是我用来安放长短念头的小角落。没有算法推荐，也不追赶热点，只记录值得反复回看的经验、书摘与生活切片。你可以点击右上角“编辑资料”改成你自己的名字与简介。'
+    };
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-morning-desk',
+        title: '在信息过载的一年里，重新练习慢下来写字',
+        category: '生活随笔',
+        tags: ['晨间', '写作', '慢生活'],
+        date: '2026-12-20',
+        cover: PRESET_COVERS[0].url,
+        featured: true,
+        excerpt: '把手机留在客厅，泡一杯手冲咖啡，用二十分钟和空白纸页独处。原来很多焦虑只是来自接收了太多不属于自己的节奏。',
+        likes: 18,
+        liked: false,
+        bookmarked: true,
+        comments: [
+          { id: 'c1', author: '林间客', date: '2026-12-21', text: '最近也在尝试早起不看手机，先写三行日记，感觉白天心静很多。' }
+        ],
+        body: `早晨七点半的光线斜斜地落在木桌上，刚好把摊开的笔记本照亮一半。这几个月我做过最有用的一件小事，就是把起床后查看手机的时间往后推迟了半小时。
+
+## 为什么要留出“无输入”时间
+
+我们习惯在刚醒来的时候就打开新闻、社交动态和待办清单，让别人的情绪与议题第一时间占满注意力。可真正属于自己的判断力，往往只在安静的时候才会浮上来。
+
+> 当你不再急着回复世界，世界反而会变得清晰许多。
+
+我给自己定了一个很简单的规则：
+
+- 泡好咖啡后先在纸上写下今天最想完成的三件事
+- 哪怕只有十五分钟，也只用来阅读纸质书或散步
+- 把突然冒出来的念头先丢进草稿箱，周末再决定要不要整理成长文
+
+## 写下来就是一次整理
+
+写博客这件事和发动态最大的区别，在于它允许你拥有完整的段落和留白。不需要迎合几秒钟内的完播率，也不需要把复杂的心情压成一句夸张的标题。
+
+如果你也是第一次搭起自己的角落，不必纠结第一篇要写得多完美。就从你此刻最想留住的一个日常片段开始吧。`
+      },
+      {
+        id: 'post-city-walk',
+        title: '沿着没有目的地的街角走一小时',
+        category: '城市观察',
+        tags: ['散步', '建筑', '光影'],
+        date: '2026-12-12',
+        cover: PRESET_COVERS[1].url,
+        featured: false,
+        excerpt: '把导航关掉，专挑下午四点光线最好的方向走，你会发现熟悉的街区里藏着不少平时错过的阳台、绿植与老墙。',
+        likes: 12,
+        liked: false,
+        bookmarked: false,
+        comments: [],
+        body: `下午四点是光线最温柔的时候。太阳不再垂直地砸在路面上，而是斜着擦过混凝土的纹理和行道树的叶梢，把整座城市的棱角都磨软了一点。
+
+## 步行时才会看到的细节
+
+平时通勤总盯着地图上的预计到达时间，脚步快得像在完成某种打卡任务。周末试着把耳机摘下来，才注意到转角咖啡馆门口的风铃声、修车铺里收音机的滋滋声，还有阳台上被风吹得轻轻摇晃的绿植。
+
+## 我常用的城市散步路线法
+
+- 从地铁站随便选一个平时没走过的出口出发
+- 遇到阳光好看的巷子就拐进去，不提前查终点
+- 路过顺眼的小店坐下来喝杯东西，顺便记两行观察
+
+一座城市之所以让人觉得亲切，从来不是因为地标建筑有多宏伟，而是因为某个转角曾经替你接住过一段轻松的下午。`
+      },
+      {
+        id: 'post-reading-notes',
+        title: '今年重读的三本书与留在页边的划线',
+        category: '阅读笔记',
+        tags: ['阅读', '书单', '笔记'],
+        date: '2026-11-28',
+        cover: PRESET_COVERS[2].url,
+        featured: false,
+        excerpt: '比起追求每年读完五十本新书的清单，把真正打动过自己的几本重新翻开，常常能读出截然不同的层次。',
+        likes: 24,
+        liked: false,
+        bookmarked: true,
+        comments: [],
+        body: `清理书架的时候，顺手翻开了几年前买下的旧书。当时用铅笔划过的句子，有些现在看依然锋利，有些却突然读懂了当时没留意的留白。
+
+## 为什么重读比赶进度更重要
+
+第一次读一本书，我们常常被情节和观点推着走；等到生活有了新的经历，再翻开同一页，书里的文字就像一面镜子，会照出你这一年悄悄发生的变化。
+
+> 好书不会在你合上封面的那一刻结束，它会在往后的某个寻常日子里突然回来找你。
+
+## 给自己的小笔记习惯
+
+现在每读完一章，我不再大段摘抄原文，而是强迫自己在页边写下一句话：**这段话让我联想到了哪件亲身经历？** 只有和自己的生活产生连接，知识才真正留了下来。`
+      },
+      {
+        id: 'post-simple-tools',
+        title: '关于工具的克制：为什么我回归了纯文本笔记',
+        category: '技术思考',
+        tags: ['效率', '工具', 'Markdown'],
+        date: '2026-11-09',
+        cover: '',
+        featured: false,
+        excerpt: '折腾过无数复杂的知识库模板之后，最终留下来的还是结构简单、随时可读的纯文本与清晰的目录。',
+        likes: 9,
+        liked: false,
+        bookmarked: false,
+        comments: [],
+        body: `过去两年里，我花在美化笔记模板、配置自动化插件上的时间，一度比真正用来思考和写作的时间还多。每次换一个新工具，都像搬了一次家，收拾得整整齐齐，却迟迟没有坐下来写几行字。
+
+## 工具的理想状态是“隐形”
+
+好的工具应该像一支顺手的笔：你不会每写十个字就停下来研究它的材质，而是把全部注意力都放在要表达的想法上。
+
+\`\`\`
+notes/
+  2026/
+    11-simple-tools.md
+    12-city-walk.md
+  reading/
+    yearly-rereads.md
+\`\`\`
+
+简单的文件名、基础的 Markdown 标记、定期的本地备份——仅此而已。少一点花哨的配置，多一点持续输出的耐心，往往就能走得更远。`
+      }
+    ];
+
+    const ALL_CATEGORIES = ['全部', '生活随笔', '阅读笔记', '城市观察', '技术思考', '已收藏'];
+
+    const DEFAULT_GISCUS = {
+      enabled: false,
+      repo: '',
+      repoId: '',
+      category: 'Announcements',
+      categoryId: '',
+      mapping: 'specific',
+      reactionsEnabled: '1',
+      lang: 'zh-CN'
+    };
+
+    let state = {
+      profile: { ...DEFAULT_PROFILE },
+      giscus: { ...DEFAULT_GISCUS },
+      posts: JSON.parse(JSON.stringify(DEFAULT_POSTS)),
+      view: 'home', // 'home' | 'article' | 'editor' | 'archive' | 'about'
+      activeCategory: '全部',
+      searchQuery: '',
+      currentPostId: null,
+      editingPostId: null,
+      selectedCover: PRESET_COVERS[0].url,
+      editorPreview: false,
+      darkMode: false,
+      remoteLoaded: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && Array.isArray(saved.posts)) {
+            state.posts = saved.posts;
+          }
+          if (saved && saved.profile) {
+            state.profile = { ...DEFAULT_PROFILE, ...saved.profile };
+          }
+          if (saved && saved.giscus) {
+            state.giscus = { ...DEFAULT_GISCUS, ...saved.giscus };
+          }
+          if (typeof saved.darkMode === 'boolean') {
+            state.darkMode = saved.darkMode;
+          }
+        }
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function hasLocalEdits() {
+      try {
+        return !!localStorage.getItem(STORAGE_KEY);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function loadRemoteData() {
+      if (!location.protocol.startsWith('http')) return;
+      let loadedAny = false;
+      const keepLocal = hasLocalEdits();
+      try {
+        const cfgRes = await fetch('./site-config.json', { cache: 'no-store' });
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          if (cfg && typeof cfg === 'object') {
+            if (cfg.giscus) state.giscus = { ...DEFAULT_GISCUS, ...cfg.giscus };
+            if (!keepLocal) {
+              state.profile = {
+                ...DEFAULT_PROFILE,
+                blogName: cfg.blogName || DEFAULT_PROFILE.blogName,
+                subtitle: cfg.subtitle || DEFAULT_PROFILE.subtitle,
+                author: cfg.author || DEFAULT_PROFILE.author,
+                tagline: cfg.tagline || DEFAULT_PROFILE.tagline,
+                bio: cfg.bio || DEFAULT_PROFILE.bio
+              };
+            }
+            loadedAny = true;
+          }
+        }
+      } catch (err) {
+        // Fallback silently when site-config.json is absent
+      }
+      if (!keepLocal) {
+        try {
+          const postRes = await fetch('./posts.json', { cache: 'no-store' });
+          if (postRes.ok) {
+            const posts = await postRes.json();
+            if (Array.isArray(posts) && posts.length > 0) {
+              state.posts = posts.map(p => ({
+                ...p,
+                likes: typeof p.likes === 'number' ? p.likes : 0,
+                liked: false,
+                bookmarked: false,
+                comments: Array.isArray(p.comments) ? p.comments : []
+              }));
+              loadedAny = true;
+            }
+          }
+        } catch (err) {
+          // Fallback silently when posts.json is absent
+        }
+      }
+      state.remoteLoaded = loadedAny;
+      if (loadedAny) {
+        renderProfileStrings();
+        if (state.view === 'home') renderHome();
+        if (state.view === 'archive') renderArchive();
+        if (state.view === 'about') renderAbout();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          profile: state.profile,
+          giscus: state.giscus,
+          posts: state.posts,
+          darkMode: state.darkMode
+        }));
+      } catch (err) {
+        // Ignore storage quota or sandbox errors
+      }
+    }
+
+    function isGiscusReady() {
+      const g = state.giscus || {};
+      return !!(g.enabled && g.repo && g.repoId && g.categoryId && !g.repo.includes('你的GitHub'));
+    }
+
+    function renderCommentsSection(post) {
+      const giscusEl = document.getElementById('giscusContainer');
+      const localWrap = document.getElementById('localCommentWrap');
+      const badge = document.getElementById('commentModeBadge');
+      const countEl = document.getElementById('commentCount');
+
+      if (isGiscusReady()) {
+        badge.textContent = 'Giscus 公开评论';
+        countEl.textContent = '';
+        localWrap.classList.add('hidden');
+        giscusEl.classList.remove('hidden');
+        giscusEl.innerHTML = '';
+        const script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.setAttribute('data-repo', state.giscus.repo);
+        script.setAttribute('data-repo-id', state.giscus.repoId);
+        script.setAttribute('data-category', state.giscus.category || 'Announcements');
+        script.setAttribute('data-category-id', state.giscus.categoryId);
+        script.setAttribute('data-mapping', state.giscus.mapping || 'specific');
+        script.setAttribute('data-term', post.id);
+        script.setAttribute('data-reactions-enabled', state.giscus.reactionsEnabled || '1');
+        script.setAttribute('data-emit-metadata', '0');
+        script.setAttribute('data-input-position', 'top');
+        script.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+        script.setAttribute('data-lang', state.giscus.lang || 'zh-CN');
+        giscusEl.appendChild(script);
+        return;
+      }
+
+      badge.textContent = '本地演示留言';
+      giscusEl.classList.add('hidden');
+      giscusEl.innerHTML = '';
+      localWrap.classList.remove('hidden');
+      const comments = post.comments || [];
+      countEl.textContent = `(${comments.length})`;
+      const listEl = document.getElementById('commentsList');
+      if (comments.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-paper-sub dark:text-night-sub">还没有留言，欢迎写下第一条想法。</p>`;
+      } else {
+        listEl.innerHTML = comments.map(c => `
+          <div class="p-4 rounded-2xl bg-paper dark:bg-night border border-paper-border dark:border-night-border">
+            <div class="flex items-center justify-between text-xs text-paper-sub dark:text-night-sub mb-1.5">
+              <span class="font-medium text-paper-ink dark:text-night-ink">${escapeHtml(c.author || '匿名访客')}</span>
+              <span>${escapeHtml(c.date)}</span>
+            </div>
+            <p class="text-sm leading-relaxed">${escapeHtml(c.text)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function calcReadTime(text) {
+      const len = String(text || '').replace(/\s+/g, '').length;
+      const mins = Math.max(1, Math.ceil(len / 350));
+      return `${mins} 分钟阅读`;
+    }
+
+    function calcWordCount(posts) {
+      return posts.reduce((acc, p) => acc + String(p.body || '').replace(/\s+/g, '').length, 0);
+    }
+
+    function formatMarkdown(md) {
+      const safe = escapeHtml(md || '');
+      const blocks = safe.split(/\n{2,}/);
+      return blocks.map(block => {
+        const trimmed = block.trim();
+        if (!trimmed) return '';
+
+        // Code block
+        if (trimmed.startsWith('```') && trimmed.endsWith('```')) {
+          const code = trimmed.replace(/^```[^\n]*\n?/, '').replace(/```$/, '');
+          return `<pre><code>${code}</code></pre>`;
+        }
+        // Headings
+        if (trimmed.startsWith('## ')) {
+          return `<h2>${inlineFormat(trimmed.slice(3))}</h2>`;
+        }
+        if (trimmed.startsWith('### ')) {
+          return `<h3>${inlineFormat(trimmed.slice(4))}</h3>`;
+        }
+        // Blockquote
+        if (trimmed.startsWith('&gt; ')) {
+          const q = trimmed.split('\n').map(line => line.replace(/^&gt;\s?/, '')).join('<br>');
+          return `<blockquote>${inlineFormat(q)}</blockquote>`;
+        }
+        // Unordered list
+        const lines = trimmed.split('\n');
+        if (lines.every(l => l.trim().startsWith('- '))) {
+          const items = lines.map(l => `<li>${inlineFormat(l.trim().slice(2))}</li>`).join('');
+          return `<ul>${items}</ul>`;
+        }
+        // Paragraph
+        return `<p>${inlineFormat(trimmed.replace(/\n/g, '<br>'))}</p>`;
+      }).join('');
+    }
+
+    function inlineFormat(s) {
+      return s
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function getFilteredPosts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return [...state.posts]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .filter(p => {
+          if (state.activeCategory === '已收藏' && !p.bookmarked) return false;
+          if (state.activeCategory !== '全部' && state.activeCategory !== '已收藏' && p.category !== state.activeCategory) {
+            return false;
+          }
+          if (!q) return true;
+          const hay = `${p.title} ${p.excerpt} ${p.category} ${(p.tags || []).join(' ')} ${p.body}`.toLowerCase();
+          return hay.includes(q);
+        });
+    }
+
+    function renderProfileStrings() {
+      document.title = `${state.profile.blogName} · 个人博客`;
+      document.getElementById('navBlogTitle').textContent = state.profile.blogName;
+      document.getElementById('footerBlogName').textContent = state.profile.blogName;
+      document.getElementById('heroSubtitle').textContent = state.profile.subtitle;
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      document.getElementById('aboutName').textContent = state.profile.author;
+      document.getElementById('aboutTagline').textContent = state.profile.tagline;
+      document.getElementById('aboutBio').textContent = state.profile.bio;
+    }
+
+    function updateNavActive() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const active = (target === state.view) || (state.view === 'article' && target === 'home');
+        if (active) {
+          btn.className = btn.className.replace(/bg-paper-muted|dark:bg-night-muted|text-paper-ink|dark:text-night-ink|text-paper-sub|dark:text-night-sub/g, '').trim();
+          btn.classList.add('bg-paper-muted', 'dark:bg-night-muted', 'text-paper-ink', 'dark:text-night-ink');
+        } else {
+          btn.className = btn.className.replace(/bg-paper-muted|dark:bg-night-muted|text-paper-ink|dark:text-night-ink|text-paper-sub|dark:text-night-sub/g, '').trim();
+          btn.classList.add('text-paper-sub', 'dark:text-night-sub');
+        }
+      });
+    }
+
+    function switchView(nextView) {
+      state.view = nextView;
+      ['viewHome', 'viewArticle', 'viewEditor', 'viewArchive', 'viewAbout'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      const map = {
+        home: 'viewHome',
+        article: 'viewArticle',
+        editor: 'viewEditor',
+        archive: 'viewArchive',
+        about: 'viewAbout'
+      };
+      document.getElementById(map[nextView]).classList.remove('hidden');
+      document.getElementById('mobileMenu').classList.add('hidden');
+
+      const bar = document.getElementById('readProgressBar');
+      if (nextView === 'article') {
+        bar.classList.remove('opacity-0');
+        updateReadProgress();
+      } else {
+        bar.classList.add('opacity-0');
+        bar.style.width = '0%';
+      }
+
+      updateNavActive();
+      if (nextView === 'home') renderHome();
+      if (nextView === 'archive') renderArchive();
+      if (nextView === 'about') renderAbout();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderHome() {
+      // Categories
+      const catWrap = document.getElementById('categoryFilters');
+      catWrap.innerHTML = ALL_CATEGORIES.map(cat => {
+        const isActive = state.activeCategory === cat;
+        const count = cat === '全部'
+          ? state.posts.length
+          : cat === '已收藏'
+            ? state.posts.filter(p => p.bookmarked).length
+            : state.posts.filter(p => p.category === cat).length;
+        return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm transition-colors border ${
+          isActive
+            ? 'bg-sage border-sage text-white font-medium'
+            : 'bg-paper-card dark:bg-night-card border-paper-border dark:border-night-border text-paper-sub dark:text-night-sub hover:border-sage/50 hover:text-paper-ink dark:hover:text-night-ink'
+        }">
+          <span>${escapeHtml(cat)}</span>
+          <span class="text-xs opacity-75">${count}</span>
+        </button>`;
+      }).join('');
+
+      catWrap.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.getAttribute('data-cat');
+          renderHome();
+        });
+      });
+
+      const filtered = getFilteredPosts();
+      const featuredWrap = document.getElementById('featuredContainer');
+      const gridWrap = document.getElementById('postsGrid');
+      const emptyWrap = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        featuredWrap.innerHTML = '';
+        gridWrap.innerHTML = '';
+        emptyWrap.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      emptyWrap.classList.add('hidden');
+
+      let featured = null;
+      let rest = filtered;
+      if (state.activeCategory === '全部' && !state.searchQuery.trim()) {
+        featured = filtered.find(p => p.featured) || filtered[0];
+        rest = filtered.filter(p => p.id !== featured.id);
+      }
+
+      if (featured) {
+        featuredWrap.innerHTML = `
+          <article data-open-id="${escapeHtml(featured.id)}" class="post-card cursor-pointer group grid grid-cols-1 md:grid-cols-12 bg-paper-card dark:bg-night-card rounded-3xl border border-paper-border dark:border-night-border overflow-hidden hover:shadow-md transition-all duration-300">
+            ${featured.cover ? `
+              <div class="md:col-span-7 aspect-[16/10] md:aspect-auto md:min-h-[280px] overflow-hidden bg-paper-muted dark:bg-night-muted">
+                <img src="${escapeHtml(featured.cover)}" alt="${escapeHtml(featured.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            ` : ''}
+            <div class="${featured.cover ? 'md:col-span-5' : 'md:col-span-12'} p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-paper-sub dark:text-night-sub mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sage-light dark:bg-sage/25 text-sage dark:text-sage-bright font-medium">精选 · ${escapeHtml(featured.category)}</span>
+                  <span>${escapeHtml(featured.date)}</span>
+                </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold leading-snug mb-3 group-hover:text-sage dark:group-hover:text-sage-bright transition-colors">${escapeHtml(featured.title)}</h2>
+                <p class="text-sm text-paper-sub dark:text-night-sub leading-relaxed line-clamp-3 mb-4">${escapeHtml(featured.excerpt)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-paper-border/70 dark:border-night-border/70 text-xs text-paper-sub dark:text-night-sub">
+                <span>${calcReadTime(featured.body)}</span>
+                <div class="flex items-center gap-3">
+                  <button type="button" data-like-id="${escapeHtml(featured.id)}" class="inline-flex items-center gap-1 hover:text-rose-500 transition-colors ${featured.liked ? 'text-rose-500 font-medium' : ''}">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 ${featured.liked ? 'fill-current' : ''}"></i>
+                    <span>${featured.likes || 0}</span>
+                  </button>
+                  <button type="button" data-bm-id="${escapeHtml(featured.id)}" class="hover:text-sage dark:hover:text-sage-bright transition-colors ${featured.bookmarked ? 'text-sage dark:text-sage-bright' : ''}" aria-label="收藏">
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5 ${featured.bookmarked ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        featuredWrap.innerHTML = '';
+      }
+
+      gridWrap.innerHTML = rest.map(post => `
+        <article data-open-id="${escapeHtml(post.id)}" class="post-card cursor-pointer group flex flex-col bg-paper-card dark:bg-night-card rounded-2xl border border-paper-border dark:border-night-border overflow-hidden hover:shadow-md transition-all duration-300">
+          ${post.cover ? `
+            <div class="aspect-[4/3] overflow-hidden bg-paper-muted dark:bg-night-muted">
+              <img src="${escapeHtml(post.cover)}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+            </div>
+          ` : `
+            <div class="h-24 bg-gradient-to-br from-sage-light via-paper-muted to-paper dark:from-sage/20 dark:via-night-muted dark:to-night flex items-end px-6 pb-3">
+              <span class="text-xs tracking-widest uppercase text-sage/70 dark:text-sage-bright/70 font-medium">${escapeHtml(post.category)}</span>
+            </div>
+          `}
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-paper-sub dark:text-night-sub mb-2.5">
+                <span class="text-sage dark:text-sage-bright font-medium">${escapeHtml(post.category)}</span>
+                <span>·</span>
+                <span>${escapeHtml(post.date)}</span>
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold leading-snug mb-2 group-hover:text-sage dark:group-hover:text-sage-bright transition-colors">${escapeHtml(post.title)}</h3>
+              <p class="text-sm text-paper-sub dark:text-night-sub leading-relaxed line-clamp-2 mb-4">${escapeHtml(post.excerpt)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs text-paper-sub dark:text-night-sub">
+              <span>${calcReadTime(post.body)}</span>
+              <div class="flex items-center gap-3">
+                <button type="button" data-like-id="${escapeHtml(post.id)}" class="inline-flex items-center gap-1 hover:text-rose-500 transition-colors ${post.liked ? 'text-rose-500 font-medium' : ''}">
+                  <i data-lucide="heart" class="w-3.5 h-3.5 ${post.liked ? 'fill-current' : ''}"></i>
+                  <span>${post.likes || 0}</span>
+                </button>
+                <button type="button" data-bm-id="${escapeHtml(post.id)}" class="hover:text-sage dark:hover:text-sage-bright transition-colors ${post.bookmarked ? 'text-sage dark:text-sage-bright' : ''}" aria-label="收藏">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${post.bookmarked ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      bindPostCardActions();
+      lucide.createIcons();
+    }
+
+    function bindPostCardActions() {
+      document.querySelectorAll('.post-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-like-id]') || e.target.closest('[data-bm-id]')) return;
+          openArticle(card.getAttribute('data-open-id'));
+        });
+      });
+      document.querySelectorAll('[data-like-id]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLike(btn.getAttribute('data-like-id'));
+        });
+      });
+      document.querySelectorAll('[data-bm-id]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.getAttribute('data-bm-id'));
+        });
+      });
+    }
+
+    function toggleLike(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes = Math.max(0, (post.likes || 0) + (post.liked ? 1 : -1));
+      saveState();
+      if (state.view === 'home') renderHome();
+      if (state.view === 'article' && state.currentPostId === id) renderArticle();
+    }
+
+    function toggleBookmark(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.bookmarked = !post.bookmarked;
+      saveState();
+      showToast(post.bookmarked ? '已加入收藏' : '已取消收藏');
+      if (state.view === 'home') renderHome();
+      if (state.view === 'article' && state.currentPostId === id) renderArticle();
+    }
+
+    function openArticle(id, skipHistory = false) {
+      state.currentPostId = id;
+      renderArticle();
+      switchView('article');
+      if (!skipHistory && location.protocol.startsWith('http')) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('post', id);
+          window.history.replaceState({}, '', url);
+        } catch (err) {}
+      }
+    }
+
+    function renderArticle() {
+      const post = state.posts.find(p => p.id === state.currentPostId);
+      if (!post) {
+        switchView('home');
+        return;
+      }
+      const coverWrap = document.getElementById('articleCoverWrap');
+      const coverImg = document.getElementById('articleCover');
+      if (post.cover) {
+        coverWrap.classList.remove('hidden');
+        coverImg.src = post.cover;
+        coverImg.alt = post.title;
+      } else {
+        coverWrap.classList.add('hidden');
+      }
+      document.getElementById('articleCategory').textContent = post.category;
+      document.getElementById('articleDate').textContent = post.date;
+      document.getElementById('articleReadTime').textContent = calcReadTime(post.body);
+      document.getElementById('articleTitle').textContent = post.title;
+      document.getElementById('articleTags').innerHTML = (post.tags || [])
+        .map(t => `<span class="px-2.5 py-0.5 rounded-full text-xs bg-paper-muted dark:bg-night-muted text-paper-sub dark:text-night-sub">#${escapeHtml(t)}</span>`)
+        .join('');
+      document.getElementById('articleBody').innerHTML = formatMarkdown(post.body);
+
+      const likeBtn = document.getElementById('articleLikeBtn');
+      document.getElementById('articleLikeCount').textContent = post.likes || 0;
+      likeBtn.classList.toggle('text-rose-500', !!post.liked);
+      likeBtn.classList.toggle('border-rose-300', !!post.liked);
+
+      const bmBtn = document.getElementById('articleBookmarkBtn');
+      document.getElementById('articleBookmarkLabel').textContent = post.bookmarked ? '已收藏' : '收藏';
+      bmBtn.classList.toggle('text-sage', !!post.bookmarked);
+      bmBtn.classList.toggle('dark:text-sage-bright', !!post.bookmarked);
+      bmBtn.classList.toggle('border-sage/40', !!post.bookmarked);
+
+      renderCommentsSection(post);
+      lucide.createIcons();
+    }
+
+    function updateReadProgress() {
+      if (state.view !== 'article') return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      document.getElementById('readProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderCoverPicker() {
+      const wrap = document.getElementById('coverPicker');
+      wrap.innerHTML = PRESET_COVERS.map(c => {
+        const active = state.selectedCover === c.url;
+        return `
+          <button type="button" data-cover="${escapeHtml(c.url)}" class="cover-opt rounded-xl overflow-hidden border-2 text-left transition-all ${
+            active ? 'border-sage dark:border-sage-bright ring-2 ring-sage/20' : 'border-paper-border dark:border-night-border hover:border-sage/40'
+          }">
+            ${c.url
+              ? `<img src="${escapeHtml(c.url)}" alt="${escapeHtml(c.label)}" class="w-full h-16 object-cover" />`
+              : `<div class="w-full h-16 bg-paper-muted dark:bg-night-muted flex items-center justify-center text-xs text-paper-sub dark:text-night-sub">纯文字</div>`
+            }
+            <div class="px-2 py-1 text-[11px] truncate bg-paper dark:bg-night">${escapeHtml(c.label)}</div>
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.cover-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCover = btn.getAttribute('data-cover');
+          renderCoverPicker();
+        });
+      });
+    }
+
+    function openEditor(postId = null) {
+      state.editingPostId = postId;
+      state.editorPreview = false;
+      document.getElementById('edBody').classList.remove('hidden');
+      document.getElementById('edPreview').classList.add('hidden');
+      document.getElementById('togglePreviewBtn').textContent = '预览';
+
+      if (postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        document.getElementById('editorHeading').textContent = '编辑文章';
+        document.getElementById('edTitle').value = post.title;
+        document.getElementById('edCategory').value = post.category;
+        document.getElementById('edTags').value = (post.tags || []).join(', ');
+        document.getElementById('edExcerpt').value = post.excerpt || '';
+        document.getElementById('edBody').value = post.body || '';
+        document.getElementById('edFeatured').checked = !!post.featured;
+        state.selectedCover = post.cover || '';
+      } else {
+        document.getElementById('editorHeading').textContent = '写一篇新文章';
+        document.getElementById('editorForm').reset();
+        state.selectedCover = PRESET_COVERS[0].url;
+      }
+      renderCoverPicker();
+      switchView('editor');
+    }
+
+    function renderArchive() {
+      const sorted = [...state.posts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('archiveSummary').textContent = `共发布 ${sorted.length} 篇文章，累计约 ${calcWordCount(sorted).toLocaleString()} 字。`;
+
+      const groups = {};
+      sorted.forEach(p => {
+        const year = (p.date || '2026').slice(0, 4);
+        if (!groups[year]) groups[year] = [];
+        groups[year].push(p);
+      });
+
+      const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+      const wrap = document.getElementById('archiveTimeline');
+      if (years.length === 0) {
+        wrap.innerHTML = `<p class="text-sm text-paper-sub dark:text-night-sub">还没有任何归档文章。</p>`;
+        return;
+      }
+      wrap.innerHTML = years.map(year => `
+        <div>
+          <h3 class="font-serif text-xl font-bold text-sage dark:text-sage-bright mb-4">${escapeHtml(year)}</h3>
+          <div class="border-l border-paper-border dark:border-night-border pl-5 space-y-4">
+            ${groups[year].map(p => `
+              <button type="button" data-arch-id="${escapeHtml(p.id)}" class="arch-item w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-1.5 group">
+                <span class="font-medium group-hover:text-sage dark:group-hover:text-sage-bright transition-colors">${escapeHtml(p.title)}</span>
+                <span class="text-xs text-paper-sub dark:text-night-sub shrink-0">${escapeHtml(p.category)} · ${escapeHtml(p.date)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.arch-item').forEach(btn => {
+        btn.addEventListener('click', () => openArticle(btn.getAttribute('data-arch-id')));
+      });
+    }
+
+    function renderAbout() {
+      renderProfileStrings();
+      document.getElementById('statPosts').textContent = state.posts.length;
+      document.getElementById('statWords').textContent = calcWordCount(state.posts).toLocaleString();
+      document.getElementById('statBookmarks').textContent = state.posts.filter(p => p.bookmarked).length;
+      const srcBadge = document.getElementById('dataSourceBadge');
+      if (srcBadge) {
+        srcBadge.textContent = state.remoteLoaded ? '在线 JSON 模式' : '本地数据模式';
+      }
+      const gLabel = document.getElementById('giscusStatusLabel');
+      if (gLabel) {
+        gLabel.textContent = isGiscusReady() ? `已连接 ${state.giscus.repo}` : '未启用（可在 site-config.json 开启）';
+      }
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已复制文章内容');
+        }).catch(() => execCopy(text));
+      } else {
+        execCopy(text);
+      }
+    }
+
+    function execCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制文章内容');
+      } catch (e) {
+        showToast('复制失败，请手动选取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function insertMarkdown(type) {
+      const ta = document.getElementById('edBody');
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const selected = ta.value.slice(start, end);
+      const snippets = {
+        h2: `\n## ${selected || '小标题'}\n`,
+        bold: `**${selected || '重点文字'}**`,
+        quote: `\n> ${selected || '引用内容'}\n`,
+        list: `\n- ${selected || '列表项一'}\n- 列表项二\n`,
+        code: `\n\`\`\`\n${selected || '// 在这里输入代码'}\n\`\`\`\n`
+      };
+      const ins = snippets[type] || '';
+      ta.value = ta.value.slice(0, start) + ins + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + ins.length;
+    }
+
+    function initEvents() {
+      document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        applyTheme();
+        saveState();
+        if (state.view === 'article' && isGiscusReady()) {
+          const post = state.posts.find(p => p.id === state.currentPostId);
+          if (post) renderCommentsSection(post);
+        }
+      });
+      document.getElementById('newPostBtn').addEventListener('click', () => openEditor(null));
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderHome();
+      });
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = '全部';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderHome();
+      });
+
+      document.getElementById('backFromArticleBtn').addEventListener('click', () => {
+        if (location.protocol.startsWith('http')) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('post');
+            window.history.replaceState({}, '', url);
+          } catch (err) {}
+        }
+        switchView('home');
+      });
+      document.getElementById('articleLikeBtn').addEventListener('click', () => toggleLike(state.currentPostId));
+      document.getElementById('articleBookmarkBtn').addEventListener('click', () => toggleBookmark(state.currentPostId));
+      document.getElementById('copyLinkBtn').addEventListener('click', () => {
+        const post = state.posts.find(p => p.id === state.currentPostId);
+        if (post) copyTextFallback(`${post.title}\n\n${post.body}`);
+      });
+      document.getElementById('editCurrentPostBtn').addEventListener('click', () => openEditor(state.currentPostId));
+      document.getElementById('deleteCurrentPostBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+      });
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        state.posts = state.posts.filter(p => p.id !== state.currentPostId);
+        state.currentPostId = null;
+        saveState();
+        document.getElementById('confirmModal').classList.add('hidden');
+        showToast('文章已删除');
+        switchView('home');
+      });
+
+      // Comment submit
+      document.getElementById('commentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const post = state.posts.find(p => p.id === state.currentPostId);
+        if (!post) return;
+        const author = document.getElementById('commentAuthor').value.trim() || '匿名访客';
+        const text = document.getElementById('commentText').value.trim();
+        if (!text) return;
+        const today = new Date().toISOString().slice(0, 10);
+        if (!Array.isArray(post.comments)) post.comments = [];
+        post.comments.push({ id: `c-${Date.now()}`, author, date: today, text });
+        saveState();
+        document.getElementById('commentText').value = '';
+        renderArticle();
+        showToast('留言已发布');
+      });
+
+      // Editor
+      document.getElementById('cancelEditorBtn').addEventListener('click', () => switchView('home'));
+      document.getElementById('cancelEditorBtn2').addEventListener('click', () => switchView('home'));
+      document.querySelectorAll('.md-btn').forEach(btn => {
+        btn.addEventListener('click', () => insertMarkdown(btn.getAttribute('data-md')));
+      });
+      document.getElementById('togglePreviewBtn').addEventListener('click', () => {
+        state.editorPreview = !state.editorPreview;
+        const ta = document.getElementById('edBody');
+        const prev = document.getElementById('edPreview');
+        const btn = document.getElementById('togglePreviewBtn');
+        if (state.editorPreview) {
+          prev.innerHTML = formatMarkdown(ta.value || '（暂无内容）');
+          ta.classList.add('hidden');
+          prev.classList.remove('hidden');
+          btn.textContent = '返回编辑';
+        } else {
+          prev.classList.add('hidden');
+          ta.classList.remove('hidden');
+          btn.textContent = '预览';
+        }
+      });
+
+      document.getElementById('editorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('edTitle').value.trim();
+        const category = document.getElementById('edCategory').value;
+        const tagsRaw = document.getElementById('edTags').value;
+        const tags = tagsRaw.split(/[,，]/).map(t => t.trim()).filter(Boolean);
+        const body = document.getElementById('edBody').value.trim();
+        const excerptInput = document.getElementById('edExcerpt').value.trim();
+        const excerpt = excerptInput || body.replace(/[#>*`\-]/g, '').replace(/\s+/g, ' ').slice(0, 72) + (body.length > 72 ? '…' : '');
+        const featured = document.getElementById('edFeatured').checked;
+        if (!title || !body) return;
+
+        if (featured) {
+          state.posts.forEach(p => { p.featured = false; });
+        }
+
+        if (state.editingPostId) {
+          const idx = state.posts.findIndex(p => p.id === state.editingPostId);
+          if (idx >= 0) {
+            state.posts[idx] = {
+              ...state.posts[idx],
+              title, category, tags, excerpt, body, featured,
+              cover: state.selectedCover
+            };
+            state.currentPostId = state.posts[idx].id;
+          }
+          saveState();
+          showToast('已保存修改');
+          openArticle(state.currentPostId);
+        } else {
+          const newId = `post-${Date.now()}`;
+          const today = new Date().toISOString().slice(0, 10);
+          state.posts.unshift({
+            id: newId,
+            title, category, tags, excerpt, body, featured,
+            cover: state.selectedCover,
+            date: today,
+            likes: 0,
+            liked: false,
+            bookmarked: false,
+            comments: []
+          });
+          saveState();
+          showToast('新文章已发布');
+          openArticle(newId);
+        }
+      });
+
+      // Profile modal
+      const openModal = () => {
+        document.getElementById('profBlogName').value = state.profile.blogName;
+        document.getElementById('profSubtitle').value = state.profile.subtitle;
+        document.getElementById('profAuthor').value = state.profile.author;
+        document.getElementById('profTagline').value = state.profile.tagline;
+        document.getElementById('profBio').value = state.profile.bio;
+        document.getElementById('profileModal').classList.remove('hidden');
+      };
+      const closeModal = () => document.getElementById('profileModal').classList.add('hidden');
+      document.getElementById('openProfileModalBtn').addEventListener('click', openModal);
+      document.getElementById('closeProfileModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelProfileModalBtn').addEventListener('click', closeModal);
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile = {
+          blogName: document.getElementById('profBlogName').value.trim() || DEFAULT_PROFILE.blogName,
+          subtitle: document.getElementById('profSubtitle').value.trim() || DEFAULT_PROFILE.subtitle,
+          author: document.getElementById('profAuthor').value.trim() || DEFAULT_PROFILE.author,
+          tagline: document.getElementById('profTagline').value.trim(),
+          bio: document.getElementById('profBio').value.trim()
+        };
+        saveState();
+        renderAbout();
+        closeModal();
+        showToast('个人资料已更新');
+      });
+
+      function downloadJson(filename, data) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Export posts.json for deployment
+      document.getElementById('exportPostsBtn').addEventListener('click', () => {
+        const cleanPosts = state.posts.map(p => ({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          tags: p.tags || [],
+          date: p.date,
+          cover: p.cover || '',
+          featured: !!p.featured,
+          excerpt: p.excerpt || '',
+          likes: p.likes || 0,
+          body: p.body || ''
+        }));
+        downloadJson('posts.json', cleanPosts);
+        showToast('已导出 posts.json，可直接替换仓库文件');
+      });
+
+      // Export site-config.json for deployment
+      document.getElementById('exportConfigBtn').addEventListener('click', () => {
+        downloadJson('site-config.json', {
+          blogName: state.profile.blogName,
+          subtitle: state.profile.subtitle,
+          author: state.profile.author,
+          tagline: state.profile.tagline,
+          bio: state.profile.bio,
+          avatar: './assets/avatar.jpg',
+          giscus: state.giscus
+        });
+        showToast('已导出 site-config.json');
+      });
+
+      // Reset localStorage edits to reload remote JSON
+      document.getElementById('resetToRemoteBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        state.profile = { ...DEFAULT_PROFILE };
+        state.giscus = { ...DEFAULT_GISCUS };
+        state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+        renderProfileStrings();
+        renderAbout();
+        loadRemoteData();
+        showToast('已清空本地草稿，恢复默认/在线内容');
+      });
+
+      // Export & Import JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({
+          profile: state.profile,
+          posts: state.posts
+        }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `personal-blog-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已导出 JSON 备份');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (Array.isArray(parsed.posts)) {
+              state.posts = parsed.posts;
+              if (parsed.profile) state.profile = { ...DEFAULT_PROFILE, ...parsed.profile };
+              saveState();
+              renderAbout();
+              showToast(`已导入 ${state.posts.length} 篇文章`);
+            } else {
+              showToast('备份文件格式不正确');
+            }
+          } catch (err) {
+            showToast('无法解析 JSON 文件');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      window.addEventListener('scroll', updateReadProgress, { passive: true });
+    }
+
+    function checkInitialPostParam() {
+      try {
+        const pid = new URLSearchParams(window.location.search).get('post');
+        if (pid && state.posts.some(p => p.id === pid)) {
+          openArticle(pid, true);
+          return true;
+        }
+      } catch (err) {}
+      return false;
+    }
+
+    loadState();
+    applyTheme();
+    renderProfileStrings();
+    initEvents();
+    if (!checkInitialPostParam()) {
+      switchView('home');
+    }
+    loadRemoteData().then(() => {
+      if (state.view === 'home') checkInitialPostParam();
+    });
+  </script>
+</body>
+</html>
